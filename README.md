@@ -22,6 +22,23 @@ sections 1–6 of [the paper][paper_pdf], or the slides
 
 To check the proofs right away, jump to [Quick start](#quick-start).
 
+> [!TIP]
+> **Learn with Claude: `/walkthrough`.** If you use [Claude
+> Code](https://claude.com/claude-code), Claude can take you through the
+> proofs here one case at a time: Twelf's own reconstruction of each case,
+> what each derivation variable proves, why each premise is there, and traces
+> of the proof running on examples. In the devcontainer, it also moves your
+> editor to each case. To start:
+>
+> 1. Clone this repository, open it in VS Code, and choose **Reopen in
+>    Container** (you need Docker and the
+>    [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
+>    extension).
+> 2. In VS Code's terminal, run `claude`.
+> 3. Type `/walkthrough preservation`, or just `/walkthrough` to choose.
+>
+> Details are in [step 5 of the Quick start](#walkthrough).
+
 Contents
 ---------
 [Twelf][twelf] is a proof assistant tool for checking and deriving proofs of
@@ -188,7 +205,7 @@ Twelf proofs have no tactics to step through;
 instead: read each case as Twelf reconstructs it, and trace a proof running
 on an example.
 
-**5. Let Claude walk you through a proof (optional).** The repository
+<a id="walkthrough"></a>**5. Let Claude walk you through a proof (optional).** The repository
 includes a [Claude Code](https://claude.com/claude-code) skill,
 [`/walkthrough`](.claude/skills/walkthrough/SKILL.md), in which Claude guides
 you through a proof or judgment one case at a time: the clause, Twelf's
