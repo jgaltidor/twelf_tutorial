@@ -120,8 +120,10 @@ the learner's own files only if they ask.
 
    Then, at the first case, make sure they can see Twelf's output before
    you explain anything: move their cursor to the clause (section 3), have
-   them press the play button, and wait until they confirm that the
-   **Twelf Server** terminal shows the case's reconstruction you quote. If
+   them press the play button, quote the reconstruction they should see,
+   and end your message there: don't explain the case yet. Explain it in
+   your next reply, once they confirm that the **Twelf Server** terminal
+   shows it. If
    it doesn't, help them first (Load configuration from **ELF ▾** on
    `sources.cfg`, then the play button on the `.elf` file; the guide's
    VS Code section) rather than going on.
