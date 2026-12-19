@@ -245,6 +245,19 @@ errors for any file that depends on earlier ones, such as `preservation.elf`.
 To install Twelf directly instead, follow the
 instructions on the [Twelf download page][twelf_download].
 
+The same proofs in Rocq and Lean
+--------------------------------
+Once you have worked through the Twelf files, you may want to see the same
+proofs in other proof assistants. Two companion repositories encode
+*MiniLang* and prove its type safety in [Rocq](https://rocq-prover.org/)
+and in [Lean 4](https://lean-lang.org/), following the Twelf files case by
+case, with comments explaining where and why each encoding differs from
+the Twelf one (for example, explicit variables in place of higher-order
+abstract syntax):
+
+ * [minilang_rocq](https://github.com/jgaltidor/minilang_rocq)
+ * [minilang_lean](https://github.com/jgaltidor/minilang_lean)
+
 
 [twelf]: https://twelf.org/
 [hoas]: https://twelf.org/wiki/higher-order-abstract-syntax/
