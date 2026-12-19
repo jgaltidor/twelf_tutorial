@@ -92,6 +92,14 @@ the learner's own files only if they ask.
      Twelf Server terminal, such as `decl of/let`.
    * There's no proof state to step through in Twelf; reading the cases,
      and tracing a proof run, take its place.
+   * **Clickable locations.** Write every location as `FILE:LINE` (or
+     `FILE:LINE:COLUMN`), with FILE relative to the repository's root and
+     nothing glued to it, such as `preservation.elf:97`: VS Code's
+     terminal turns it into a link. Tell them once that
+     <kbd>Ctrl</kbd>+click (<kbd>Cmd</kbd>+click on a Mac) opens the file
+     there, which is how they get back to a step, or follow along if you
+     can't move their cursor. Tell them too that you'll move their cursor
+     as you go, and stop if they ask.
 
    `docs/exploring-the-proofs.md` has the details; point to it rather than
    repeating it.

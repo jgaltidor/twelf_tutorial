@@ -209,6 +209,13 @@ in the devcontainer (step 4), which installs Claude Code and Twelf:
    it in the **Twelf Server** terminal, and which buttons to use to trace a
    proof yourself.
 
+**What's clickable.** Locations that Claude writes, such as
+`preservation.elf:97`, are links in VS Code's terminal: <kbd>Ctrl</kbd>+click
+(<kbd>Cmd</kbd>+click on a Mac) opens the file at that line, for example to go
+back to an earlier step. Claude moves your cursor without asking; tell it if
+you'd rather it didn't. Buttons it names, such as the play button or **ELF
+▾**, are at the top right of the editor, not in Claude's output.
+
 Outside the devcontainer, you need Claude Code and the `twelf-tutorial`
 image from step 1 (or Twelf itself); run `claude` in the repository's folder.
 
