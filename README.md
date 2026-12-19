@@ -203,7 +203,11 @@ in the devcontainer (step 4), which installs Claude Code and Twelf:
    already know, or name a proof: `/walkthrough preservation`,
    `/walkthrough progress`. You can also just ask, say, "walk me through the
    typing rules".
-3. Say "next" to go on, or ask about anything along the way.
+3. Say "next" to go on, or ask about anything along the way. At each case,
+   Claude moves your editor's cursor to the clause it's explaining (when it
+   runs in VS Code's terminal) and tells you where to find Twelf's version of
+   it in the **Twelf Server** terminal, and which buttons to use to trace a
+   proof yourself.
 
 Outside the devcontainer, you need Claude Code and the `twelf-tutorial`
 image from step 1 (or Twelf itself); run `claude` in the repository's folder.

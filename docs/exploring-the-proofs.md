@@ -23,7 +23,8 @@ Each works [in VS Code, in the devcontainer](#in-vs-code-in-the-devcontainer),
 `twelf-server` (in the devcontainer, or in the Docker image from the
 [Quick start](../README.md#quick-start)). To have Claude Code explain each
 case as you go, type `/walkthrough` in `claude` (step 5 of the
-[Quick start](../README.md#quick-start)).
+[Quick start](../README.md#quick-start)); run in VS Code's terminal, it
+moves your cursor to each case it explains.
 
 ## 1. Read each case as Twelf reconstructs it
 

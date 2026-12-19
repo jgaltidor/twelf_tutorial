@@ -2,7 +2,7 @@
 name: walkthrough
 description: Guide a learner case by case through a Twelf proof or encoding in this repository (preservation, progress and its factoring lemmas, the typing and evaluation rules, the examples), showing Twelf's own reconstruction of each case and traces of the proof running on examples, and explaining them. Use when the user asks to be walked or guided through a proof, to have a case, clause, mode, coverage or Twelf output explained, or to learn Twelf with this repository.
 argument-hint: "[theorem or file, e.g. preservation]"
-allowed-tools: Bash(tools/show-cases.sh:*), Bash(./tools/show-cases.sh:*), Bash(tools/trace.sh:*), Bash(./tools/trace.sh:*), Read, Grep, Glob
+allowed-tools: Bash(tools/show-cases.sh:*), Bash(./tools/show-cases.sh:*), Bash(tools/trace.sh:*), Bash(./tools/trace.sh:*), Bash(code -g:*), Bash(command -v code), Read, Grep, Glob
 ---
 
 # Walk a learner through a Twelf proof
@@ -72,8 +72,29 @@ the learner's own files only if they ask.
 2. Before the first case, explain the theorem's statement: the type family,
    and its `%mode` (which arguments are inputs, "for all", and which are
    outputs, "there exists"), so the learner reads it as a ∀∃ statement.
-3. Suggest they follow along in VS Code (Load configuration, then the
-   reconstructed output in the terminal; see `docs/exploring-the-proofs.md`).
+3. Set up the editor so they can follow along (section 3 says how to use it
+   at each case). Find out whether you can move their editor:
+   `command -v code` succeeds when you run in VS Code's terminal (in the
+   devcontainer, `code` is VS Code's remote CLI, and `code -g FILE:LINE`
+   opens FILE in their window with the cursor on LINE). Then, as one short
+   orientation:
+   * **Load the files.** Open `sources.cfg` for them (`code -g sources.cfg`,
+     or tell them to open it), and have them choose **Load configuration**
+     from the **ELF ▾** button at the top right of the editor. A terminal
+     named **Twelf Server** opens and Twelf prints every declaration as it
+     reconstructs it: the same output you'll show them.
+   * **The buttons on an `.elf` file**, at the top right of the editor: the
+     play button (**Twelf: Run current file**, <kbd>Ctrl</kbd>+<kbd>Enter</kbd>)
+     reloads the file and prints its declarations at the bottom of the
+     Twelf Server terminal; the chevron at the right end opens **Other Twelf
+     options**, with **Trace all** and **Untrace**. Hovering over a name
+     shows the first line of its type. They can also type commands in the
+     Twelf Server terminal, such as `decl of/let`.
+   * There's no proof state to step through in Twelf; reading the cases,
+     and tracing a proof run, take its place.
+
+   `docs/exploring-the-proofs.md` has the details; point to it rather than
+   repeating it.
 
 ## 3. Each case
 
@@ -81,6 +102,16 @@ For each case (group the trivial ones, such as values not stepping, into one
 step):
 
 * show the source clause and Twelf's reconstruction of it;
+* show them where it is in the editor. Find the clause's line (case N is
+  the Nth `- :` clause for the family in the file, skipping `%{ ... }%`
+  comments) and, if you can, move their cursor there with
+  `code -g FILE:LINE`; otherwise give the line number
+  (<kbd>Ctrl</kbd>+<kbd>G</kbd> goes to a line). For the first case of a
+  file, have them press the play button so the Twelf Server terminal ends
+  with this file's reconstructed declarations, and say how to find the case
+  there (its conclusion, such as `(step/letV V1)`; the terminal's find,
+  <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>F</kbd>, helps). Don't move their
+  cursor while they may be typing or after they've asked you not to;
 * say which typing or evaluation rule it handles (`of/let`, `step/letV`)
   and what each derivation variable proves (the naming convention:
   `E1-num : of E1 num`, `E1~>E1' : step E1 E1'`). These files don't give the
@@ -97,7 +128,16 @@ step):
 At the end of a theorem, explain `%worlds` and `%total`: which argument the
 induction is on, what coverage and termination checking establish, and
 offer to show the coverage error from deleting a case (on a copy; it's step 3
-of the README's Quick start) and a trace of the proof on an example. For
+of the README's Quick start) and a trace of the proof on an example. To let
+them run a trace themselves: have them choose **Trace all** from the chevron
+menu, then move their cursor to a one-line `%solve` (for example line 5 of
+`progress_testing.elf`, with `code -g`) and have them press
+<kbd>Ctrl</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>D</kbd> (**Twelf: Read
+declaration**, which sends that line to the server); the trace appears in
+the Twelf Server terminal. Or have them type `readDecl`, then the query, in
+that terminal. **Untrace** turns tracing off. To have them see a coverage
+error in the editor, they can delete a case and press the play button
+(errors also go to the Problems tab), then undo and press it again. For
 `progress`, explain why Twelf needs the output-factoring lemmas (it can't
 case-split on an output inside one clause).
 
