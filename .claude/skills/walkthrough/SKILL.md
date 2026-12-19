@@ -88,11 +88,10 @@ the learner's own files only if they ask.
    devcontainer, `code` is VS Code's remote CLI, and `code -g FILE:LINE`
    opens FILE in their window with the cursor on LINE). Then, as one short
    orientation:
-   * **Load the files.** Open `sources.cfg` for them (`code -g sources.cfg`,
-     or tell them to open it), and have them choose **Load configuration**
-     from the **ELF ▾** button at the top right of the editor. A terminal
-     named **Twelf Server** opens and Twelf prints every declaration as it
-     reconstructs it: the same output you'll show them.
+   * **Load the files.** Mention here only that Twelf has to load the files
+     first, and that you'll walk them through it next; the loading itself
+     is its own stop, below, so the instruction isn't buried in this
+     orientation.
    * **The buttons on an `.elf` file**, at the top right of the editor: the
      play button (**Twelf: Run current file**, Ctrl+Enter)
      reloads the file and prints its declarations at the bottom of the
@@ -117,6 +116,15 @@ the learner's own files only if they ask.
 
    `docs/exploring-the-proofs.md` has the details; point to it rather than
    repeating it.
+
+   Then load the files, as a stop of its own: open only `sources.cfg` for
+   them (`code -g sources.cfg`, or tell them to open it; don't open the
+   `.elf` file yet), ask them to choose **Load configuration** from the
+   **ELF ▾** button at the top right of the editor, and say what to expect:
+   a terminal named **Twelf Server** opens and Twelf prints every
+   declaration as it reconstructs it, the same output you'll show them.
+   End your message there, with this instruction last, so it's the first
+   thing they see, and go on once they confirm that the terminal opened.
 
    Then, at the first case, make sure they can see Twelf's output before
    you explain anything: move their cursor to the clause (section 3), have
