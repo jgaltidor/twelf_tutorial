@@ -93,7 +93,7 @@ the learner's own files only if they ask.
      named **Twelf Server** opens and Twelf prints every declaration as it
      reconstructs it: the same output you'll show them.
    * **The buttons on an `.elf` file**, at the top right of the editor: the
-     play button (**Twelf: Run current file**, <kbd>Ctrl</kbd>+<kbd>Enter</kbd>)
+     play button (**Twelf: Run current file**, Ctrl+Enter)
      reloads the file and prints its declarations at the bottom of the
      Twelf Server terminal; the chevron at the right end opens **Other Twelf
      options**, with **Trace all** and **Untrace**. Hovering over a name
@@ -105,7 +105,7 @@ the learner's own files only if they ask.
      `FILE:LINE:COLUMN`), with FILE relative to the repository's root and
      nothing glued to it, such as `preservation.elf:97`: VS Code's
      terminal turns it into a link. Tell them once that
-     <kbd>Ctrl</kbd>+click (<kbd>Cmd</kbd>+click on a Mac) opens the file
+     Ctrl+click (Cmd+click on a Mac) opens the file
      there, which is how they get back to a step, or follow along if you
      can't move their cursor. Tell them too that you'll move their cursor
      as you go, and stop if they ask.
@@ -123,11 +123,11 @@ step):
   the Nth `- :` clause for the family in the file, skipping `%{ ... }%`
   comments) and, if you can, move their cursor there with
   `code -g FILE:LINE`; otherwise give the line number
-  (<kbd>Ctrl</kbd>+<kbd>G</kbd> goes to a line). For the first case of a
+  (Ctrl+G goes to a line). For the first case of a
   file, have them press the play button so the Twelf Server terminal ends
   with this file's reconstructed declarations, and say how to find the case
   there (its conclusion, such as `(step/letV V1)`; the terminal's find,
-  <kbd>Ctrl</kbd>/<kbd>Cmd</kbd>+<kbd>F</kbd>, helps). Don't move their
+  Ctrl/Cmd+F, helps). Don't move their
   cursor while they may be typing or after they've asked you not to;
 * say which typing or evaluation rule it handles (`of/let`, `step/letV`)
   and what each derivation variable proves (the naming convention:
@@ -149,7 +149,7 @@ of the README's Quick start) and a trace of the proof on an example. To let
 them run a trace themselves: have them choose **Trace all** from the chevron
 menu, then move their cursor to a one-line `%solve` (for example line 5 of
 `progress_testing.elf`, with `code -g`) and have them press
-<kbd>Ctrl</kbd>+<kbd>C</kbd> <kbd>Ctrl</kbd>+<kbd>D</kbd> (**Twelf: Read
+Ctrl+C Ctrl+D (**Twelf: Read
 declaration**, which sends that line to the server); the trace appears in
 the Twelf Server terminal. Or have them type `readDecl`, then the query, in
 that terminal. **Untrace** turns tracing off. To have them see a coverage
@@ -163,6 +163,10 @@ lambda, `<-` for a premise, `_` for "anything", `%name`) the first time it
 appears, and skip what they already know.
 
 ## Things to keep straight
+
+* Your replies are shown in a terminal, which renders Markdown but not HTML.
+  Write keys as plain text (Ctrl+Shift+Enter, Cmd+click), never with `<kbd>`
+  or any other HTML tag, and quote code with backticks.
 
 * The commented-out blocks (`%{ ... }%`) in `preservation.elf` and the
   `%prove` lines are intentional teaching material: an explicitly typed
