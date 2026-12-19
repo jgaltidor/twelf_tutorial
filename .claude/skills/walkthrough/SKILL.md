@@ -72,6 +72,15 @@ the learner's own files only if they ask.
 2. Before the first case, explain the theorem's statement: the type family,
    and its `%mode` (which arguments are inputs, "for all", and which are
    outputs, "there exists"), so the learner reads it as a ∀∃ statement.
+   Explain too, once, how to read its clauses: **backward**, from the
+   conclusion to the premises. A clause `- : C <- P1 <- P2.` says that to
+   get `C`, it suffices to get `P1` and `P2` (the `<-` points from the
+   conclusion back to what it needs). Twelf's search for a `%solve` works the
+   same goal-directed way, which is what a trace shows: it matches the goal
+   against a clause's conclusion, and the clause's premises become the next
+   goals. The same holds for the rules of `of` and `step`: proving
+   `of E T` backward builds the paper's derivation tree from its conclusion
+   up.
 3. Set up the editor so they can follow along (section 3 says how to use it
    at each case). Find out whether you can move their editor:
    `command -v code` succeeds when you run in VS Code's terminal (in the

@@ -63,6 +63,9 @@ that the body `E2 e` has a type whenever `e` has `E1`'s type, and `V1` says
 * A case with premises (`<-` in the source) prints them as
   `premise -> conclusion`: `preservation E1-num E1~>E1' E1'-num -> ...` is
   the inductive call.
+* Read a clause **backward**, from its conclusion to its premises: the
+  source's `C <- P1 <- P2` says that to get `C`, it suffices to get `P1` and
+  `P2`. Twelf runs proofs this way too (see 3).
 
 `tools/show-cases.sh FILE [NAME]` prints this for every declaration of
 FILE, or only those of the theorem or judgment NAME, numbering the cases:
@@ -82,7 +85,12 @@ next line, use `decl` in the terminal (see below).
 A `%solve` asks Twelf to find a derivation. Because `preservation` and
 `progress` are logic programs, a `%solve` on them runs the proof on an
 example, and with tracing on Twelf shows each step: the goal, the clause
-(case) that matches it, and the subgoals (premises) it leads to.
+(case) that matches it, and the subgoals (premises) it leads to. This search
+is **backward**, or goal-directed: Twelf starts from what is asked, finds a
+clause whose conclusion matches it, and then works on that clause's
+premises, until none are left. A derivation found this way is built from
+its conclusion up to the axioms at its leaves, like a derivation tree in the
+paper read from the bottom.
 `tools/trace.sh` runs one query with tracing:
 
 ```sh
