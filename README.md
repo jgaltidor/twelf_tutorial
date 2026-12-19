@@ -34,7 +34,8 @@ To check the proofs right away, jump to [Quick start](#quick-start).
 >    Container** (you need Docker and the
 >    [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
 >    extension).
-> 2. In VS Code's terminal, run `claude`.
+> 2. Open Claude: click the Claude button in VS Code (the Claude Code panel),
+>    or run `claude` in VS Code's terminal.
 > 3. Type `/walkthrough preservation`, or just `/walkthrough` to choose.
 >
 > Details are in [step 5 of the Quick start](#walkthrough).
@@ -213,25 +214,28 @@ reconstruction of it, what each derivation variable proves, and why each
 premise is there, with traces of the proof running on examples. It's easiest
 in the devcontainer (step 4), which installs Claude Code and Twelf:
 
-1. In VS Code's terminal in the container (<kbd>Ctrl</kbd>+<kbd>&#96;</kbd>), run
-   `claude`. The first time, it asks you to log in; the login is kept in a
-   Docker volume, so you won't be asked again when the container is rebuilt.
+1. Open Claude in the container: click the Claude button in VS Code, which
+   opens the Claude Code panel, or run `claude` in VS Code's terminal
+   (<kbd>Ctrl</kbd>+<kbd>&#96;</kbd>). The first time, it asks you to log in;
+   the login is kept in a Docker volume, so you won't be asked again when the
+   container is rebuilt.
 2. Type `/walkthrough` and Claude asks what you'd like to see and what you
    already know, or name a proof: `/walkthrough preservation`,
    `/walkthrough progress`. You can also just ask, say, "walk me through the
    typing rules".
 3. Say "next" to go on, or ask about anything along the way. At each case,
    Claude moves your editor's cursor to the clause it's explaining (when it
-   runs in VS Code's terminal) and tells you where to find Twelf's version of
-   it in the **Twelf Server** terminal, and which buttons to use to trace a
-   proof yourself.
+   runs in VS Code) and tells you where to find Twelf's version of it in the
+   **Twelf Server** terminal, and which buttons to use to trace a proof
+   yourself.
 
 **What's clickable.** Locations that Claude writes, such as
-`preservation.elf:97`, are links in VS Code's terminal: <kbd>Ctrl</kbd>+click
-(<kbd>Cmd</kbd>+click on a Mac) opens the file at that line, for example to go
-back to an earlier step. Claude moves your cursor without asking; tell it if
-you'd rather it didn't. Buttons it names, such as the play button or **ELF
-▾**, are at the top right of the editor, not in Claude's output.
+`preservation.elf:97`, are links: click one in the Claude Code panel, or
+<kbd>Ctrl</kbd>+click it (<kbd>Cmd</kbd>+click on a Mac) in the terminal, to
+open the file at that line, for example to go back to an earlier step. Claude
+moves your cursor without asking; tell it if you'd rather it didn't. Buttons
+it names, such as the play button or **ELF ▾**, are at the top right of the
+editor, not in Claude's output.
 
 Outside the devcontainer, you need Claude Code and the `twelf-tutorial`
 image from step 1 (or Twelf itself); run `claude` in the repository's folder.

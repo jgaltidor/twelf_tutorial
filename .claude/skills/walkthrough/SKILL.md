@@ -2,7 +2,7 @@
 name: walkthrough
 description: Guide a learner case by case through a Twelf proof or encoding in this repository (preservation, progress and its factoring lemmas, the typing and evaluation rules, the examples), showing Twelf's own reconstruction of each case and traces of the proof running on examples, and explaining them. Use when the user asks to be walked or guided through a proof, to have a case, clause, mode, coverage or Twelf output explained, or to learn Twelf with this repository.
 argument-hint: "[theorem or file, e.g. preservation]"
-allowed-tools: Bash(tools/show-cases.sh:*), Bash(./tools/show-cases.sh:*), Bash(tools/trace.sh:*), Bash(./tools/trace.sh:*), Bash(code -g:*), Bash(command -v code), Read, Grep, Glob
+allowed-tools: Bash(tools/show-cases.sh:*), Bash(./tools/show-cases.sh:*), Bash(tools/trace.sh:*), Bash(./tools/trace.sh:*), Bash(code -g:*), Bash(command -v code), Bash(printenv CLAUDE_CODE_ENTRYPOINT), Read, Grep, Glob
 ---
 
 # Walk a learner through a Twelf proof
@@ -83,7 +83,8 @@ the learner's own files only if they ask.
    up.
 3. Set up the editor so they can follow along (section 3 says how to use it
    at each case). Find out whether you can move their editor:
-   `command -v code` succeeds when you run in VS Code's terminal (in the
+   `command -v code` succeeds when you run in VS Code, in its terminal or in the
+   Claude Code panel (in the
    devcontainer, `code` is VS Code's remote CLI, and `code -g FILE:LINE`
    opens FILE in their window with the cursor on LINE). Then, as one short
    orientation:
@@ -101,14 +102,18 @@ the learner's own files only if they ask.
      Twelf Server terminal, such as `decl of/let`.
    * There's no proof state to step through in Twelf; reading the cases,
      and tracing a proof run, take its place.
-   * **Clickable locations.** Write every location as `FILE:LINE` (or
-     `FILE:LINE:COLUMN`), with FILE relative to the repository's root and
-     nothing glued to it, such as `preservation.elf:97`: VS Code's
-     terminal turns it into a link. Tell them once that
-     Ctrl+click (Cmd+click on a Mac) opens the file
-     there, which is how they get back to a step, or follow along if you
-     can't move their cursor. Tell them too that you'll move their cursor
-     as you go, and stop if they ask.
+   * **Clickable locations.** Run `printenv CLAUDE_CODE_ENTRYPOINT` once. If
+     it prints `claude-vscode`, you run in the Claude Code panel, where only
+     Markdown links are clickable: write every location as
+     `[FILE:LINE](FILE#LLINE)`, such as
+     `[preservation.elf:97](preservation.elf#L97)`. Otherwise you run in a
+     terminal: write it as plain `FILE:LINE`, with nothing glued to it, such
+     as `preservation.elf:97`, which VS Code's terminal turns into a link.
+     Either way, FILE is relative to the repository's root. Tell them once
+     that clicking a location (Ctrl+click, or Cmd+click on a Mac, in the
+     terminal) opens the file there, which is how they get back to a step, or
+     follow along if you can't move their cursor. Tell them too that you'll
+     move their cursor as you go, and stop if they ask.
 
    `docs/exploring-the-proofs.md` has the details; point to it rather than
    repeating it.
@@ -164,7 +169,8 @@ appears, and skip what they already know.
 
 ## Things to keep straight
 
-* Your replies are shown in a terminal, which renders Markdown but not HTML.
+* Your replies are shown in a terminal or in the Claude Code panel, which
+  render Markdown but not HTML.
   Write keys as plain text (Ctrl+Shift+Enter, Cmd+click), never with `<kbd>`
   or any other HTML tag, and quote code with backticks.
 
