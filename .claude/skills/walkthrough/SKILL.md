@@ -118,6 +118,14 @@ the learner's own files only if they ask.
    `docs/exploring-the-proofs.md` has the details; point to it rather than
    repeating it.
 
+   Then, at the first case, make sure they can see Twelf's output before
+   you explain anything: move their cursor to the clause (section 3), have
+   them press the play button, and wait until they confirm that the
+   **Twelf Server** terminal shows the case's reconstruction you quote. If
+   it doesn't, help them first (Load configuration from **ELF ▾** on
+   `sources.cfg`, then the play button on the `.elf` file; the guide's
+   VS Code section) rather than going on.
+
 ## 3. Each case
 
 For each case (group the trivial ones, such as values not stepping, into one
