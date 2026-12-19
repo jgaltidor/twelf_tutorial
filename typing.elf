@@ -5,6 +5,14 @@
 of : exp -> typ -> type.  %name of O.
 %mode of +E -T.
 
+%% How to read these rules: backward, from the conclusion to the premises.
+%% of/add below says that to show (add E1 E2) has type num, it suffices to
+%% show that E1 and E2 have type num: the <- points from the conclusion back
+%% to what it needs. Twelf's %solve searches the same way, goal-directed: it
+%% matches a goal against a rule's conclusion, and the rule's premises become
+%% new goals, until none are left. See test_typing.elf for %solve, and
+%% docs/exploring-the-proofs.md for how to trace the search.
+
 of/nat: of (enat N) num.
 of/str: of (estr S) string.
 

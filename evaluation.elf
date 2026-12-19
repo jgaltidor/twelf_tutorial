@@ -36,6 +36,14 @@ clen/,   : clen (C , S) (s N) <- clen S N.
 cadd-total : {N1:nat} {N2:nat} {N3:nat} cadd N1 N2 N3 -> type.
 %mode cadd-total +N1 +N2 -N3 -P.
 
+%% This is the first proof in these files. Each - : clause is one case, read
+%% backward, from its conclusion to its premises. The second clause says that
+%% to get (cadd-total (s N1) N2 (s N3) (cadd/s P)), it suffices to get
+%% (cadd-total N1 N2 N3 P): the inductive call, on the smaller N1. The first
+%% clause, for z, needs nothing. %worlds and %total then check that the cases
+%% cover every input and that the inductive calls are on smaller inputs,
+%% which makes the relation a proof.
+
 - : cadd-total z N N cadd/z.
 - : cadd-total (s N1) N2 (s N3) (cadd/s P)
       <- cadd-total N1 N2 N3 P.
