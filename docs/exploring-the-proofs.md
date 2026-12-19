@@ -160,7 +160,7 @@ the **ELF ▾** button at the top right of the editor. Then:
   coverage error appears in the terminal and in the Problems tab. Undo the
   deletion and press it again.
 
-In a terminal (<kbd>Ctrl</kbd>+<kbd>`</kbd>), `tools/show-cases.sh` and
+In a terminal (<kbd>Ctrl</kbd>+<kbd>&#96;</kbd>), `tools/show-cases.sh` and
 `tools/trace.sh` work too, with the container's `twelf-server`.
 
 ## In Emacs

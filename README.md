@@ -213,7 +213,7 @@ reconstruction of it, what each derivation variable proves, and why each
 premise is there, with traces of the proof running on examples. It's easiest
 in the devcontainer (step 4), which installs Claude Code and Twelf:
 
-1. In VS Code's terminal in the container (<kbd>Ctrl</kbd>+<kbd>`</kbd>), run
+1. In VS Code's terminal in the container (<kbd>Ctrl</kbd>+<kbd>&#96;</kbd>), run
    `claude`. The first time, it asks you to log in; the login is kept in a
    Docker volume, so you won't be asked again when the container is rebuilt.
 2. Type `/walkthrough` and Claude asks what you'd like to see and what you
