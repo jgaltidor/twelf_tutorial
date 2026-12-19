@@ -1,41 +1,56 @@
-Twelf Tutorial
-===============
+Twelf Tutorial: Source Code
+===========================
 
-Background
-----------
-[Twelf][twelf] is a proof assistant tool for checking and deriving proofs of
-mathematical properties.
-The Twelf system provides useful software features,
-such as [higher-order abstract syntax][hoas], for reasoning
-about formal languages and deductive logics.
+This repository contains the **Twelf source code** of the Twelf tutorial:
+a [Twelf][twelf] encoding of *MiniLang*, a small language of numbers and
+strings, and machine-checked proofs of its type safety
+(preservation and progress).
+
+The tutorial comes in three forms, each in its own repository:
+
+| To…                       | Go to                                         | Source repository                        |
+|---------------------------|-----------------------------------------------|------------------------------------------|
+| Read it as prose          | Section 7 ("Twelf") of [the paper][paper_pdf] | [typetheory_paper][paper_repo]           |
+| Follow it as slides       | [`twelf_slides.pdf`][twelf_slides_pdf]        | [twelf_slides][twelf_slides_repo]        |
+| Run and change the proofs | **this repository** ([Quick start](#quick-start)) | twelf_tutorial                       |
+
+New to type theory? The Twelf tutorial builds on a type theory tutorial
+that defines *MiniLang* and proves its type safety on paper:
+sections 1–6 of [the paper][paper_pdf], or the slides
+[`typetheory_slides.pdf`][tt_slides_pdf]
+(source in [typetheory_slides][tt_slides_repo]).
 
 To check the proofs right away, jump to [Quick start](#quick-start).
 
 Contents
 ---------
-This package is a tutorial on Twelf and type theory.
-Concepts are presented using a *Twelf encoding* of
-programming language *MiniLang*.
-*MiniLang* is a language of numbers and strings
-that is rigorously defined in the paper
-[`typetheory_paper.pdf`][paper_pdf].
-The paper, its LaTeX source, and its released PDFs are in the
-[typetheory_paper][paper_repo] repository.
+[Twelf][twelf] is a proof assistant tool for checking and deriving proofs of
+mathematical properties.
+The Twelf system provides useful software features,
+such as [higher-order abstract syntax][hoas], for reasoning
+about formal languages and deductive logics.
+The files below encode *MiniLang*, which is rigorously defined in
+the paper [`typetheory_paper.pdf`][paper_pdf], and prove its type safety.
 Line numbers that the paper cites in the Twelf files
 refer to tag [`v1.0`][v1.0] of this repository.
 
 ### Documentation
- * [`typetheory_paper.pdf`][paper_pdf] (latest release of the paper):
-    Presents a type theory tutorial using *MiniLang* as an
-    example language for presenting concepts.
- * [`typetheory_slides.pdf`][tt_slides_pdf] (latest release):
-    Slide presentation of material in
-    [`typetheory_paper.pdf`][paper_pdf].
-    Its LaTeX source is in the [typetheory_slides][tt_slides_repo] repository.
+**Twelf tutorial** (uses the files in this repository):
+ * Section 7 of [`typetheory_paper.pdf`][paper_pdf] (latest release):
+    Explains the Twelf encoding of *MiniLang* and its proofs.
  * [`twelf_slides.pdf`][twelf_slides_pdf] (latest release):
-    More detailed slide presentation of Twelf and Twelf
+    More detailed slide presentation of Twelf and the Twelf
     encoding of *MiniLang*.
     Its LaTeX source is in the [twelf_slides][twelf_slides_repo] repository.
+
+**Type theory background** (no Twelf):
+ * Sections 1–6 of [`typetheory_paper.pdf`][paper_pdf]:
+    A type theory tutorial using *MiniLang* as an
+    example language for presenting concepts.
+    The paper's LaTeX source is in the [typetheory_paper][paper_repo] repository.
+ * [`typetheory_slides.pdf`][tt_slides_pdf] (latest release):
+    Slide presentation of that material.
+    Its LaTeX source is in the [typetheory_slides][tt_slides_repo] repository.
 
 The slides were first written in 2013 (`typetheory_slides.pdf`) and
 2014–2016 (`twelf_slides.pdf`), and corrected in October 2026 to match
