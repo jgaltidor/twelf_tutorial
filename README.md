@@ -98,7 +98,8 @@ load them after the files in `sources.cfg` have been loaded.
 Quick start
 -----------
 All you need is [Docker](https://docs.docker.com/get-docker/).
-(To work in VS Code instead, see step 4.)
+(To work in VS Code instead, see step 4; to have Claude guide you through a
+proof, step 5.)
 
 **1. Check every proof.**
 
@@ -182,6 +183,37 @@ No file is open when the container starts, so:
    <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) to load it into the same session.
 
 See [Running Twelf](#running-twelf) for why step 2 must come before step 3.
+Twelf proofs have no tactics to step through;
+[Exploring the proofs](docs/exploring-the-proofs.md) shows what to do
+instead: read each case as Twelf reconstructs it, and trace a proof running
+on an example.
+
+**5. Let Claude walk you through a proof (optional).** The repository
+includes a [Claude Code](https://claude.com/claude-code) skill,
+[`/walkthrough`](.claude/skills/walkthrough/SKILL.md), in which Claude guides
+you through a proof or judgment one case at a time: the clause, Twelf's
+reconstruction of it, what each derivation variable proves, and why each
+premise is there, with traces of the proof running on examples. It's easiest
+in the devcontainer (step 4), which installs Claude Code and Twelf:
+
+1. In VS Code's terminal in the container (<kbd>Ctrl</kbd>+<kbd>`</kbd>), run
+   `claude`. The first time, it asks you to log in; the login is kept in a
+   Docker volume, so you won't be asked again when the container is rebuilt.
+2. Type `/walkthrough` and Claude asks what you'd like to see and what you
+   already know, or name a proof: `/walkthrough preservation`,
+   `/walkthrough progress`. You can also just ask, say, "walk me through the
+   typing rules".
+3. Say "next" to go on, or ask about anything along the way.
+
+Outside the devcontainer, you need Claude Code and the `twelf-tutorial`
+image from step 1 (or Twelf itself); run `claude` in the repository's folder.
+
+Claude gets what it shows you from Twelf, with two scripts you can also run
+yourself: `tools/show-cases.sh preservation.elf preservation` prints each case
+of `preservation` as Twelf reconstructs it, and `tools/trace.sh` runs a query
+with tracing (see
+[Exploring the proofs](docs/exploring-the-proofs.md)). They use
+`twelf-server` if it's installed and the `twelf-tutorial` image if not.
 
 **Next steps:** read the Twelf files in the order listed in
 [`sources.cfg`](sources.cfg), alongside the paper
@@ -205,7 +237,8 @@ This runs [`check.sh`](check.sh), which loads `sources.cfg`, the
 three test files, and the exercise files, and prints
 `twelf-check: all files OK` if Twelf accepts everything.
 GitHub Actions runs the same check on every push and pull request
-([`.github/workflows/check.yml`](.github/workflows/check.yml)).
+([`.github/workflows/check.yml`](.github/workflows/check.yml)), and checks
+that the scripts in [`tools/`](tools) still work.
 MLton has no Linux arm64 build, so the image is always `linux/amd64`;
 on Apple Silicon, Docker Desktop runs it under emulation.
 The [`.devcontainer/`](.devcontainer) folder opens the same image in

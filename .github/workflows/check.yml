@@ -13,3 +13,13 @@ jobs:
         run: docker build --platform linux/amd64 -t twelf-tutorial .
       - name: Check all proofs with Twelf
         run: docker run --rm --platform linux/amd64 -v "$PWD":/workdir twelf-tutorial
+      # The scripts in tools/ feed the /walkthrough Claude Code skill; make
+      # sure they still work with this Twelf.
+      - name: Show the cases of preservation and trace progress
+        run: |
+          docker run --rm --platform linux/amd64 -v "$PWD":/workdir twelf-tutorial \
+            tools/show-cases.sh preservation.elf preservation > cases.txt
+          grep -q '^=== case 10 of preservation$' cases.txt
+          docker run --rm --platform linux/amd64 -v "$PWD":/workdir twelf-tutorial \
+            tools/trace.sh '%solve _ : progress (of/add (of/len of/str) of/nat) NS.' > trace.txt
+          grep -q '^% Resolved with clause' trace.txt
